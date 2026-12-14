@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Manager View</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Manager view</h1>
+    <a href="index.html">Work page</a>
+    <p id="no-data" class="hidden">Complete a shift first</p>
+    <div id="report" class="hidden">
+      <section class="score-box">
+        <div id="score" class="score">0</div>
+        <div id="rating"></div>
+        <p id="formula"></p>
+      </section>
+      <!-- sliders-->
+      <section>
+        <h2>Adjust Scoring Weight</h2>
+        <div class="slider-row">
+          <label for="idleLimit">Idle threshold (seconds)</label>
+          <input type="range" id="idleLimit" min="3" max="60" step="1" oninput="sliderMoved(this)">
+          <span id="idleLimit-value"></span>
+        </div>
+        <div class="slider-row">
+          <label for="idleCost">Points lost per idle second</label>
+          <input type="range" id="idleCost" min="0" max="2" step="0.1" oninput="sliderMoved(this)">
+          <span id="idleCost-value"></span>
+        </div>
+        <div class="slider-row">
+          <label for="tabCost">Points lost per tab leave</label>
+          <input type="range" id="tabCost" min="0" max="10" step="0.5" oninput="sliderMoved(this)">
+          <span id="tabCost-value"></span>
+        </div>
+        <div class="slider-row">
+          <label for="taskPoints">Points gained per correct task</label>
+          <input type="range" id="taskPoints" min="0" max="5" step="0.5" oninput="sliderMoved(this)">
+          <span id="taskPoints-value"></span>
+        </div>
+        <div class="slider-row">
+          <label for="wrongPenalty">Points lost per wrong task</label>
+          <input type="range" id="wrongPenalty" min="0" max="10" step="0.5" oninput="sliderMoved(this)">
+          <span id="wrongPenalty-value"></span>
+        </div>
+        <div class="slider-row">
+          <label for="finishBonus">Completion bonus (every item done)</label>
+          <input type="range" id="finishBonus" min="0" max="20" step="1" oninput="sliderMoved(this)">
+          <span id="finishBonus-value"></span>
+        </div>
+      </section>
+      <section>
+        <h2>Timeline</h2>
+        <div id="timeline" class="timeline"></div>
+        <div class="timeline-labels"><span>0:00</span><span id="timeline-end"></span></div>
+        <p>
+          <span class="swatch seg-active"></span> Active
+          <span class="swatch seg-idle"></span> Idle
+          <span class="swatch seg-away"></span> Away (left the tab)
+        </p>
+      </section>
+      <section>
+        <h2>Flagged incidents</h2>
+        <ul id="incidents"></ul>
+      </section>
+      <section>
+        <h2>Tasks</h2>
+        <table id="task-table"></table>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>

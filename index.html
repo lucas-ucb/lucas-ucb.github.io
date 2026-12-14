@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Transparent Workplace Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- main screen -->
+  <main id="setup-screen">
+    <h1>Transparent Workplace Monitor</h1>
+    <a href="report.html">Last report</a>
+    <section>
+      <h2>Retype Sentences</h2>
+      <p>Type each sentence into the box, word for word and including punctuation. The shift will be one minute, or ends early if you finish every sentence.</p>
+    </section>
+    <button onclick="startShift()">Start shift</button>
+  </main>
+  <!-- shift screen -->
+  <main id="shift-screen" class="hidden">
+    <div class="shift-layout">
+      <div class="work-column">
+        <div class="timer-bar">
+          <span>Time left</span>
+          <span id="timer">1:00</span>
+          <button id="end-button" onclick="endShift()">End shift now</button>
+        </div>
+        <p id="flag" class="flag"></p>
+        <form class="card" autocomplete="off" onsubmit="checkAnswer(); return false;">
+          <p id="sentence" class="sentence"></p>
+          <input type="text" id="answer">
+          <button>Submit</button>
+        </form>
+      </div>
+      <aside id="sidebar">
+        <h2>Live monitor</h2>
+        <p class="live-score">Score: <span id="live-score">100</span></p>
+        <ul class="stats">
+          <li>Items done: <span id="stat-tasks">0</span></li>
+          <li>Accuracy: <span id="stat-accuracy">-</span></li>
+          <li>Keystrokes: <span id="stat-keys">0</span></li>
+          <li>Keystrokes per minute: <span id="stat-keyrate">0</span></li>
+          <li>Clicks: <span id="stat-clicks">0</span></li>
+          <li>Mouse moves: <span id="stat-mouse">0</span></li>
+          <li>Idle seconds: <span id="stat-idle">0</span></li>
+          <li>Tab leaves: <span id="stat-leaves">0</span></li>
+        </ul>
+        <h3>Event log</h3>
+        <ul id="event-log"></ul>
+      </aside>
+    </div>
+  </main>
+  <script src="script.js"></script>
+  <script src="work.js"></script>
+</body>
+</html>
